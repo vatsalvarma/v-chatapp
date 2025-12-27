@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeoChat | Futuristic Messenger</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Orbitron', sans-serif;
+}
+
+/* BACKGROUND */
+body {
+    height: 100vh;
+    background: radial-gradient(circle at top, #1a0033, #050010);
+    overflow: hidden;
+    color: #e0ccff;
+}
+
+/* PARTICLES */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* APP */
+.chat-app {
+    position: relative;
+    z-index: 2;
+    max-width: 420px;
+    height: 90vh;
+    margin: 5vh auto;
+    background: rgba(30, 0, 60, 0.7);
+    border-radius: 20px;
+    box-shadow: 0 0 30px #a855f7;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* HEADER */
+.header {
+    padding: 20px;
+    text-align: center;
+    background: rgba(90, 0, 150, 0.6);
+    box-shadow: 0 0 15px #b366ff;
+}
+
+.header h2 {
+    color: #e6ccff;
+}
+
+/* CHAT AREA */
+.chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+/* MESSAGE */
+.message {
+    max-width: 75%;
+    margin: 10px 0;
+    padding: 12px 15px;
+    border-radius: 15px;
+    animation: fadeIn 0.3s ease;
+}
+
+.sent {
+    background: linear-gradient(135deg, #8a2be2, #5d00ff);
+    margin-left: auto;
+    color: white;
+    box-shadow: 0 0 12px #8a2be2;
+}
+
+.received {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #8a2be2;
+    color: #fff;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+/* INPUT */
+.input-area {
+    display: flex;
+    padding: 15px;
+    background: rgba(40, 0, 80, 0.8);
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    outline: none;
+    background: #120020;
+    color: #fff;
+}
+
+button {
+    margin-left: 10px;
+    padding: 12px 18px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: #a855f7;
+    color: white;
+    box-shadow: 0 0 10px #a855f7;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c084fc;
+}
+
+/* SCROLLBAR */
+.chat-box::-webkit-scrollbar {
+    width: 6px;
+}
+.chat-box::-webkit-scrollbar-thumb {
+    background: #7c3aed;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="chat-app">
+    <div class="header">
+        <h2>💜 NeoChat</h2>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="message received">Hey! Welcome to NeoChat 🚀</div>
+        <div class="message sent">This looks futuristic 🔮</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="msg" placeholder="Type a message...">
+        <button onclick="sendMessage()">➤</button>
+    </div>
+</div>
+
+<script>
+// CHAT FUNCTION
+function sendMessage() {
+    const input = document.getElementById("msg");
+    const chat = document.getElementById("chatBox");
+
+    if (input.value.trim() === "") return;
+
+    const msg = document.createElement("div");
+    msg.className = "message sent";
+    msg.textContent = input.value;
+
+    chat.appendChild(msg);
+    chat.scrollTop = chat.scrollHeight;
+    input.value = "";
+
+    setTimeout(() => {
+        const reply = document.createElement("div");
+        reply.className = "message received";
+        reply.textContent = "🤖 Bot: Message received!";
+        chat.appendChild(reply);
+        chat.scrollTop = chat.scrollHeight;
+    }, 800);
+}
+
+/* PARTICLE BACKGROUND */
+const canvas = document.getElementById("bg");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+for (let i = 0; i < 80; i++) {
+    particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 1,
+        dx: (Math.random() - 0.5) * 0.7,
+        dy: (Math.random() - 0.5) * 0.7
+    });
+}
+
+function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(180, 120, 255, 0.8)";
+        ctx.fill();
+
+        p.x += p.dx;
+        p.y += p.dy;
+
+        if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+    });
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
